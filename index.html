@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VILL Store - Top Up Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">VILL <span>STORE</span></div>
+
+    <nav>
+        <a onclick="showPage('home')">Beranda</a>
+        <a onclick="showPage('guide')">Cara Top Up</a>
+        <a onclick="showPage('topup')">Top Up Game</a>
+        <a onclick="showPage('contact')">Kontak</a>
+    </nav>
+</header>
+
+<main>
+
+<!-- 1. BERANDA -->
+<section id="home" class="page">
+
+    <div class="hero">
+        <span>WELCOME TO VILL STORE</span>
+        <h1>TOP UP GAME<br>
+            <span>LEBIH MUDAH!</span>
+        </h1>
+
+        <p>Tempat top up game favoritmu dengan mudah dan praktis.</p>
+
+        <button onclick="showPage('topup')">
+            TOP UP SEKARANG →
+        </button>
+    </div>
+
+    <div class="content">
+        <h2>Game Populer</h2>
+
+        <div class="game-container">
+
+            <div class="game-card">
+                <div class="game-image ml">ML</div>
+                <h3>Mobile Legends</h3>
+                <p>Diamonds</p>
+                <button onclick="chooseGame('ml')">Top Up</button>
+            </div>
+
+            <div class="game-card">
+                <div class="game-image ff">FF</div>
+                <h3>Free Fire</h3>
+                <p>Diamonds</p>
+                <button onclick="chooseGame('ff')">Top Up</button>
+            </div>
+
+            <div class="game-card">
+                <div class="game-image pubg">PUBG</div>
+                <h3>PUBG Mobile</h3>
+                <p>UC</p>
+                <button onclick="chooseGame('pubg')">Top Up</button>
+            </div>
+
+            <div class="game-card">
+                <div class="game-image gi">GI</div>
+                <h3>Genshin Impact</h3>
+                <p>Genesis Crystals</p>
+                <button onclick="chooseGame('gi')">Top Up</button>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- 2. CARA TOP UP -->
+<section id="guide" class="page hidden">
+    <div class="content">
+        <h1>Cara Top Up</h1>
+        <p class="subtitle">
+            Ikuti langkah berikut untuk melakukan pemesanan.
+        </p>
+
+        <div class="guide-container">
+
+            <div class="guide-card">
+                <div class="guide-number">01</div>
+                <h3>Pilih Game</h3>
+                <p>Pilih game favorit yang ingin kamu top up.</p>
+            </div>
+
+            <div class="guide-card">
+                <div class="guide-number">02</div>
+                <h3>Masukkan ID</h3>
+                <p>Masukkan User ID dan Server ID jika diperlukan.</p>
+            </div>
+
+            <div class="guide-card">
+                <div class="guide-number">03</div>
+                <h3>Pilih Nominal</h3>
+                <p>Pilih jumlah diamond atau item yang tersedia.</p>
+            </div>
+
+            <div class="guide-card">
+                <div class="guide-number">04</div>
+                <h3>Pilih Pembayaran</h3>
+                <p>Pilih metode pembayaran yang diinginkan.</p>
+            </div>
+
+            <div class="guide-card">
+                <div class="guide-number">05</div>
+                <h3>Konfirmasi Pesanan</h3>
+                <p>Periksa ringkasan pesanan sebelum konfirmasi.</p>
+            </div>
+
+        </div>
+
+        <button onclick="showPage('topup')">
+            MULAI TOP UP →
+        </button>
+    </div>
+</section>
+
+
+<!-- 3. TOP UP GAME -->
+<section id="topup" class="page hidden">
+
+    <div class="content">
+        <h1>Top Up Game</h1>
+        <p class="subtitle">Pilih game dan nominal top up.</p>
+
+        <div class="form-box">
+
+            <h2>1. Pilih Game</h2>
+
+            <select id="gameSelect" onchange="changeGame()">
+                <option value="ml">Mobile Legends</option>
+                <option value="ff">Free Fire</option>
+                <option value="pubg">PUBG Mobile</option>
+                <option value="gi">Genshin Impact</option>
+            </select>
+
+            <h2>2. Data Akun</h2>
+
+            <label>User ID</label>
+            <input type="text" id="userId"
+                   placeholder="Masukkan User ID">
+
+            <div id="serverBox">
+                <label>Server ID</label>
+                <input type="text" id="serverId"
+                       placeholder="Masukkan Server ID">
+            </div>
+
+            <h2>3. Pilih Nominal</h2>
+
+            <div id="nominalList" class="nominal-container"></div>
+
+            <h2>4. Metode Pembayaran</h2>
+
+            <select id="payment">
+                <option value="QRIS">QRIS</option>
+                <option value="DANA">DANA</option>
+                <option value="OVO">OVO</option>
+                <option value="GoPay">GoPay</option>
+                <option value="Transfer Bank">Transfer Bank</option>
+            </select>
+
+            <h2>5. Ringkasan Pesanan</h2>
+
+            <div class="summary">
+                <p>Game: <b id="sumGame">Mobile Legends</b></p>
+                <p>Nominal: <b id="sumNominal">-</b></p>
+                <p>User ID: <b id="sumUser">-</b></p>
+                <p>Pembayaran: <b id="sumPayment">QRIS</b></p>
+
+                <h3>Total: <span id="sumPrice">Rp0</span></h3>
+            </div>
+
+            <button class="order-btn" onclick="createOrder()">
+                KONFIRMASI PESANAN
+            </button>
+
+            <p id="message"></p>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- 4. KONTAK -->
+<section id="contact" class="page hidden">
+
+    <div class="content">
+        <h1>Hubungi Kami</h1>
+        <p class="subtitle">
+            Kami siap menerima pertanyaan dan pesan dari pelanggan.
+        </p>
+
+        <div class="contact-container">
+
+            <div class="contact-card">
+                <h2>Informasi Kontak</h2>
+
+                <p>📱 WhatsApp</p>
+                <h3>Admin VILL Store</h3>
+
+                <p>✉️ Email</p>
+                <h3>villstore@example.com</h3>
+
+                <p>🎮 Layanan</p>
+                <h3>Top Up Game Online</h3>
+
+            </div>
+
+            <div class="contact-card">
+                <h2>Kirim Pesan</h2>
+
+                <form id="contactForm">
+
+                    <label>Nama</label>
+                    <input type="text" id="contactName"
+                           placeholder="Nama kamu" required>
+
+                    <label>Email</label>
+                    <input type="email" id="contactEmail"
+                           placeholder="Email kamu" required>
+
+                    <label>Pesan</label>
+                    <textarea id="contactMessage"
+                              placeholder="Tulis pesan..."
+                              required></textarea>
+
+                    <button type="submit">KIRIM PESAN</button>
+
+                </form>
+
+                <p id="contactNotice"></p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <h2>VILL <span>STORE</span></h2>
+    <p>© 2026 VILL Store.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
